@@ -1,0 +1,9 @@
+# Rust build output
+target/
+
+# Node or Next.js build output (if any)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
