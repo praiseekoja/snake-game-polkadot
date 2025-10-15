@@ -36,6 +36,9 @@ const SnakeGame: React.FC<SnakeGameProps> = () => {
 
   // Load high score from localStorage
   useEffect(() => {
+    // Only run in browser
+    if (typeof window === 'undefined') return
+    
     const savedHighScore = localStorage.getItem('snakeHighScore')
     if (savedHighScore) {
       setHighScore(parseInt(savedHighScore, 10))
@@ -94,7 +97,9 @@ const SnakeGame: React.FC<SnakeGameProps> = () => {
     // Update high score
     if (score > highScore) {
       setHighScore(score)
-      localStorage.setItem('snakeHighScore', score.toString())
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('snakeHighScore', score.toString())
+      }
     }
 
     // Submit score to blockchain if connected

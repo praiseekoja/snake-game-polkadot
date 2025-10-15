@@ -49,6 +49,9 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
 
   // Initialize API connection (using local development node or testnet)
   useEffect(() => {
+    // Only run in browser
+    if (typeof window === 'undefined') return
+
     const initApi = async () => {
       try {
         // For development, we'll use a local node or testnet
@@ -96,7 +99,9 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
       setIsConnected(true)
 
       // Store connection in localStorage
-      localStorage.setItem('walletConnected', 'true')
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('walletConnected', 'true')
+      }
     } catch (err: any) {
       setError(err.message || 'Failed to connect wallet')
       console.error('Wallet connection error:', err)
@@ -109,7 +114,9 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
     setAccounts([])
     setSelectedAccount(null)
     setIsConnected(false)
-    localStorage.removeItem('walletConnected')
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('walletConnected')
+    }
   }
 
   const selectAccount = (account: InjectedAccountWithMeta) => {
@@ -169,6 +176,9 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
 
   // Helper function to simulate score submission in development
   const simulateScoreSubmission = (score: number): boolean => {
+    // Only run in browser
+    if (typeof window === 'undefined') return false
+    
     try {
       const scores = JSON.parse(localStorage.getItem('snakeScores') || '[]')
       scores.push({
@@ -190,6 +200,15 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
 
   // Helper function to get mock leaderboard data
   const getMockLeaderboard = (): LeaderboardEntry[] => {
+    // Only run in browser
+    if (typeof window === 'undefined') {
+      return [
+        { address: '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY', score: 250, timestamp: Date.now() },
+        { address: '5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty', score: 180, timestamp: Date.now() },
+        { address: '5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y', score: 150, timestamp: Date.now() },
+      ]
+    }
+    
     try {
       const scores = JSON.parse(localStorage.getItem('snakeScores') || '[]')
       
@@ -227,6 +246,9 @@ export const PolkadotProvider: React.FC<PolkadotProviderProps> = ({ children }) 
 
   // Auto-connect on mount if previously connected
   useEffect(() => {
+    // Only run in browser
+    if (typeof window === 'undefined') return
+    
     const wasConnected = localStorage.getItem('walletConnected')
     if (wasConnected === 'true') {
       connectWallet()

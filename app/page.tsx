@@ -1,12 +1,15 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import SnakeGame from '@/components/SnakeGame'
-import WalletConnect from '@/components/WalletConnect'
-import Leaderboard from '@/components/Leaderboard'
-import GameOverModal from '@/components/GameOverModal'
-import { PolkadotProvider } from '@/contexts/PolkadotContext'
-import { GameOverProvider } from '@/contexts/GameOverContext'
+import dynamic from 'next/dynamic'
+
+// Dynamic imports to avoid SSR issues with Polkadot.js
+const SnakeGame = dynamic(() => import('@/components/SnakeGame'), { ssr: false })
+const WalletConnect = dynamic(() => import('@/components/WalletConnect'), { ssr: false })
+const Leaderboard = dynamic(() => import('@/components/Leaderboard'), { ssr: false })
+const GameOverModal = dynamic(() => import('@/components/GameOverModal'), { ssr: false })
+const PolkadotProvider = dynamic(() => import('@/contexts/PolkadotContext').then(mod => ({ default: mod.PolkadotProvider })), { ssr: false })
+const GameOverProvider = dynamic(() => import('@/contexts/GameOverContext').then(mod => ({ default: mod.GameOverProvider })), { ssr: false })
 
 export default function Home() {
   const [mounted, setMounted] = useState(false)
@@ -16,7 +19,11 @@ export default function Home() {
   }, [])
 
   if (!mounted) {
-    return null
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-retro-darker via-retro-dark to-retro-darker flex items-center justify-center">
+        <div className="text-retro-green text-xl font-retro animate-pulse">LOADING...</div>
+      </div>
+    )
   }
 
   return (
